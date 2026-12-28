@@ -1,0 +1,19 @@
+# Al subir Fuerte.apk y version.txt a la rama «apk», los publica como última versión.
+name: Publicar descarga
+on:
+  push:
+    branches: [apk]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(tr -d '\r\n ' < version.txt)"
+          gh release create "v$V" Fuerte.apk --target main --title "Fuerte $V" --latest \
+            --notes "Descarga Fuerte.apk desde el móvil Android y ábrelo para instalarlo."
